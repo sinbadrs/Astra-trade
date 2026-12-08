@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Astra Trade AI — v4 Pro (Auto + Crypto + OTC + Twelve Data + Cache Control)</title>
+  <title>Astra Trade AI — v5 Sniper MTF Pro</title>
   <script src="https://telegram.org/js/telegram-web-app.js" async></script>
   <style>
     :root {
@@ -23,6 +23,7 @@
       --amber: #f59e0b;
       --amber-soft: rgba(245, 158, 11, 0.16);
       --cyan-soft: rgba(6, 182, 212, 0.16);
+      --purple-soft: rgba(168, 85, 247, 0.18);
     }
 
     * {
@@ -108,6 +109,11 @@
       border-color: rgba(34, 197, 94, 0.45);
       color: #4ade80;
     }
+    .pill-btn.api-warn {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: rgba(245, 158, 11, 0.55);
+      color: #fde68a;
+    }
 
     /* Scoreboard Widget */
     .score-box {
@@ -187,11 +193,24 @@
       cursor: pointer;
     }
     .xs-btn:active { transform: scale(0.95); }
+    .streak-warn {
+      display: none;
+      margin-top: 6px;
+      padding: 6px 9px;
+      border-radius: 9px;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .streak-warn.show { display: block; }
 
     /* Gold Level Banner */
     .gold-banner {
-      background: linear-gradient(125deg, rgba(245, 158, 11, 0.24), rgba(22, 27, 42, 0.94) 55%, rgba(251, 191, 36, 0.14));
-      border: 1px solid rgba(251, 191, 36, 0.38);
+      background: linear-gradient(125deg, rgba(245, 158, 11, 0.24), rgba(22, 27, 42, 0.94) 55%, rgba(20, 184, 166, 0.16));
+      border: 1px solid rgba(251, 191, 36, 0.4);
       border-radius: 14px;
       padding: 8px 11px;
       display: flex;
@@ -211,8 +230,8 @@
     .gold-title { font-size: 12.5px; font-weight: 800; color: #fde68a; }
     .gold-sub { font-size: 10px; color: #cbd5e1; margin-top: 1px; }
     .gold-tag {
-      background: linear-gradient(135deg, #fcd34d, #d97706);
-      color: #1f1200;
+      background: linear-gradient(135deg, #2dd4bf, #0d9488);
+      color: #021a17;
       font-weight: 900;
       font-size: 10.5px;
       padding: 4px 9px;
@@ -277,7 +296,7 @@
     }
     .feed-badge.live { background: var(--green-soft); border-color: rgba(34, 197, 94, 0.45); color: #4ade80; }
     .feed-badge.ref { background: var(--cyan-soft); border-color: rgba(6, 182, 212, 0.45); color: #22d3ee; }
-    .feed-badge.sim { background: var(--amber-soft); border-color: rgba(245, 158, 11, 0.45); color: #fbbf24; }
+    .feed-badge.sim { background: var(--red-soft); border-color: rgba(239, 68, 68, 0.55); color: #fca5a5; }
 
     /* Quick Favorite Chips */
     .fav-strip {
@@ -306,21 +325,100 @@
       color: #5eead4;
     }
 
-    /* API Shortcut Notice */
-    .api-nudge {
+    /* Critical SIM Warning Banner */
+    .sim-danger {
       display: none;
       margin-top: 7px;
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px dashed rgba(245, 158, 11, 0.45);
-      color: #fde68a;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px dashed rgba(239, 68, 68, 0.6);
+      color: #fecaca;
       border-radius: 10px;
-      padding: 6px 9px;
+      padding: 7px 9px;
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
+      line-height: 1.45;
       text-align: center;
     }
-    .api-nudge.show { display: block; }
+    .sim-danger.show { display: block; }
+
+    /* Smart Crypto Scanner Button */
+    .scanner-btn {
+      width: 100%;
+      margin-top: 7px;
+      background: linear-gradient(90deg, rgba(168, 85, 247, 0.22), rgba(20, 184, 166, 0.22));
+      border: 1px solid rgba(168, 85, 247, 0.5);
+      color: #e9d5ff;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .scanner-btn:active { transform: scale(0.98); }
+    .scanner-results {
+      display: none;
+      margin-top: 7px;
+      background: #090f1d;
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      border-radius: 11px;
+      padding: 7px;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .scanner-results.show { display: flex; }
+    .scan-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+    .scan-row:active { transform: scale(0.98); }
+    .scan-tag {
+      font-size: 10.5px;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .scan-tag.buy { background: var(--green-soft); color: #4ade80; }
+    .scan-tag.sell { background: var(--red-soft); color: #f87171; }
+
+    /* Mode Selector (Sniper vs Fast) */
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      margin-top: 8px;
+    }
+    .mode-btn {
+      background: #0a101d;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 6px;
+      border-radius: 9px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .mode-btn.active-sniper {
+      background: rgba(34, 197, 94, 0.16);
+      border-color: rgba(34, 197, 94, 0.55);
+      color: #4ade80;
+    }
+    .mode-btn.active-fast {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.55);
+      color: #fde68a;
+    }
 
     .exp-meta {
       display: flex;
@@ -351,6 +449,17 @@
       border-color: #2dd4bf;
       box-shadow: 0 0 11px rgba(20, 184, 166, 0.4);
     }
+    .exp-warn {
+      display: none;
+      margin-top: 5px;
+      font-size: 10.5px;
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.1);
+      border-radius: 8px;
+      padding: 5px 8px;
+      text-align: center;
+    }
+    .exp-warn.show { display: block; }
 
     /* Auto-Refresh Control Bar */
     .auto-bar {
@@ -363,11 +472,7 @@
       gap: 6px;
       flex-wrap: wrap;
     }
-    .auto-left {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
+    .auto-left { display: flex; align-items: center; gap: 7px; }
     .auto-toggle {
       display: inline-flex;
       align-items: center;
@@ -397,15 +502,8 @@
       box-shadow: 0 0 8px #22c55e;
       animation: blinkDot 1.2s ease-in-out infinite;
     }
-    @keyframes blinkDot {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.35; }
-    }
-    .auto-intervals {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
+    @keyframes blinkDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    .auto-intervals { display: flex; align-items: center; gap: 4px; }
     .int-btn {
       background: #0a101d;
       border: 1px solid var(--border);
@@ -437,12 +535,16 @@
       transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
     .signal-card.mode-buy {
-      border-color: rgba(34, 197, 94, 0.55);
-      box-shadow: 0 0 24px rgba(34, 197, 94, 0.14);
+      border-color: rgba(34, 197, 94, 0.6);
+      box-shadow: 0 0 24px rgba(34, 197, 94, 0.16);
     }
     .signal-card.mode-sell {
-      border-color: rgba(239, 68, 68, 0.55);
-      box-shadow: 0 0 24px rgba(239, 68, 68, 0.14);
+      border-color: rgba(239, 68, 68, 0.6);
+      box-shadow: 0 0 24px rgba(239, 68, 68, 0.16);
+    }
+    .signal-card.mode-skip {
+      border-color: rgba(245, 158, 11, 0.55);
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.12);
     }
 
     .sig-decoding-bar {
@@ -453,7 +555,18 @@
       color: var(--muted);
       margin-bottom: 8px;
     }
-    .sig-decoding-bar strong { color: #fbbf24; }
+    .grade-pill {
+      font-size: 10.5px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      color: #cbd5e1;
+    }
+    .grade-pill.aplus { background: rgba(34, 197, 94, 0.22); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.5); }
+    .grade-pill.grade-a { background: rgba(20, 184, 166, 0.22); color: #5eead4; border: 1px solid rgba(20, 184, 166, 0.5); }
+    .grade-pill.grade-b { background: rgba(245, 158, 11, 0.2); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.45); }
+    .grade-pill.grade-c { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.45); }
 
     .sig-hero {
       display: flex;
@@ -492,23 +605,30 @@
       color: #f87171;
       box-shadow: 0 0 22px rgba(239, 68, 68, 0.45);
     }
+    .sig-circle.skip {
+      border-color: var(--amber);
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.25), rgba(34, 24, 8, 0.9));
+      color: #fbbf24;
+    }
     @keyframes spin360 { to { transform: rotate(360deg); } }
 
     .sig-body { flex: 1; min-width: 0; }
     .sig-title {
-      font-size: 25px;
+      font-size: 24px;
       font-weight: 900;
-      line-height: 1.05;
+      line-height: 1.08;
       letter-spacing: 0.3px;
     }
     .sig-title.buy { color: #4ade80; }
     .sig-title.sell { color: #f87171; }
-    .sig-title.scanning { font-size: 16.5px; color: #e2f8f5; }
+    .sig-title.skip { font-size: 18px; color: #fde68a; }
+    .sig-title.scanning { font-size: 16px; color: #e2f8f5; }
     .sig-window {
       font-size: 11.5px;
       font-weight: 700;
       color: #cbd5e1;
       margin-top: 4px;
+      line-height: 1.35;
       font-variant-numeric: tabular-nums;
     }
     .sig-window.expired { color: #94a3b8; }
@@ -544,6 +664,7 @@
     }
     .strength-fill.buy { background: linear-gradient(90deg, #14b8a6, #22c55e); }
     .strength-fill.sell { background: linear-gradient(90deg, #f97316, #ef4444); }
+    .strength-fill.skip { background: linear-gradient(90deg, #d97706, #fbbf24); }
 
     .action-note {
       text-align: center;
@@ -552,9 +673,11 @@
       color: #cbd5e1;
       margin-top: 8px;
       min-height: 16px;
+      line-height: 1.4;
     }
     .action-note .buy-word { color: #4ade80; font-weight: 900; }
     .action-note .sell-word { color: #f87171; font-weight: 900; }
+    .action-note .warn-word { color: #fde68a; font-weight: 800; }
 
     .refresh-btn {
       width: 100%;
@@ -614,6 +737,7 @@
     }
     .r-card.up { border-color: rgba(34, 197, 94, 0.38); background: rgba(18, 42, 33, 0.42); }
     .r-card.down { border-color: rgba(239, 68, 68, 0.38); background: rgba(46, 18, 25, 0.42); }
+    .r-card.warn { border-color: rgba(245, 158, 11, 0.42); background: rgba(46, 34, 12, 0.36); }
     .r-head { display: flex; align-items: center; gap: 6px; }
     .r-ico {
       width: 19px;
@@ -628,11 +752,13 @@
     }
     .r-card.up .r-ico { background: rgba(34, 197, 94, 0.16); color: #4ade80; }
     .r-card.down .r-ico { background: rgba(239, 68, 68, 0.16); color: #f87171; }
-    .r-name { font-size: 10.5px; color: var(--muted); font-weight: 700; }
-    .r-val { font-size: 11.8px; font-weight: 800; color: var(--text); }
+    .r-card.warn .r-ico { background: rgba(245, 158, 11, 0.18); color: #fde68a; }
+    .r-name { font-size: 10px; color: var(--muted); font-weight: 700; }
+    .r-val { font-size: 11.4px; font-weight: 800; color: var(--text); }
     .r-card.up .r-val { color: #4ade80; }
     .r-card.down .r-val { color: #f87171; }
-    .spark { width: 100%; height: 16px; display: block; }
+    .r-card.warn .r-val { color: #fde68a; }
+    .spark { width: 100%; height: 15px; display: block; }
 
     /* Tabs & Compact Mode */
     .tab-view { display: none; flex-direction: column; gap: 8px; }
@@ -706,7 +832,6 @@
     .status-box.err { display: block; background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.45); color: #fca5a5; }
     .status-box.info { display: block; background: rgba(59, 130, 246, 0.14); border: 1px solid rgba(96, 165, 250, 0.45); color: #93c5fd; }
 
-    /* Cache Settings Control */
     .cache-presets {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -815,7 +940,7 @@
         <div class="brand-name">Astra Trade</div>
       </div>
       <div class="top-btns">
-        <button class="pill-btn" id="apiQuickBtn" onclick="switchTab('profile')">API</button>
+        <button class="pill-btn" id="apiQuickBtn" onclick="switchTab('profile')">API +</button>
         <button class="pill-btn" id="langBtn" onclick="toggleLang()">EN</button>
         <button class="pill-btn" id="compactBtn" onclick="toggleCompact()">مصغّر</button>
         <button class="pill-btn" id="soundBtn" onclick="toggleSound()">🔔</button>
@@ -843,6 +968,7 @@
           <button class="xs-btn" onclick="resetTrades()">Reset</button>
         </div>
       </div>
+      <div class="streak-warn" id="streakWarn">⚠️ 3 خسائر متتالية — خذ استراحة 15 دقيقة قبل الدخول التالي لحماية رأس المال.</div>
     </div>
 
     <!-- TAB 1: SIGNALS -->
@@ -851,18 +977,18 @@
         <div class="gold-left">
           <div class="gold-orb"></div>
           <div>
-            <div class="gold-title">Level "Astra Pro v4"</div>
-            <div class="gold-sub" id="lblLevelSub">تحديث تلقائي · Crypto + Forex + OTC · تحكم بالكاش</div>
+            <div class="gold-title">Astra Sniper MTF v5</div>
+            <div class="gold-sub" id="lblLevelSub">تحليل فريمين (1m+5m) · MACD + Stoch + EMA 200 + فلتر سوق ميت</div>
           </div>
         </div>
-        <span class="gold-tag">PRO v4</span>
+        <span class="gold-tag">SNIPER v5</span>
       </div>
 
-      <!-- Market Filter + Pair + Expiry + Auto-Refresh -->
+      <!-- Market Filter + Pair + Scanner + Mode + Expiry + Auto -->
       <div class="card">
         <div class="cat-tabs hide-compact" id="catTabs">
           <button class="cat-btn active" data-cat="all" onclick="setCategory('all', this)">الكل</button>
-          <button class="cat-btn" data-cat="crypto" onclick="setCategory('crypto', this)">كريبتو</button>
+          <button class="cat-btn" data-cat="crypto" onclick="setCategory('crypto', this)">كريبتو حي</button>
           <button class="cat-btn" data-cat="forex" onclick="setCategory('forex', this)">فوركس/ذهب</button>
           <button class="cat-btn" data-cat="otc" onclick="setCategory('otc', this)">OTC</button>
         </div>
@@ -875,16 +1001,30 @@
         <div class="fav-strip hide-compact" id="favStrip">
           <button class="fav-chip" onclick="pickPair('BTCUSDT')">BTC/USD</button>
           <button class="fav-chip" onclick="pickPair('ETHUSDT')">ETH/USD</button>
+          <button class="fav-chip" onclick="pickPair('SOLUSDT')">SOL/USD</button>
           <button class="fav-chip" onclick="pickPair('XAU/USD')">XAU/USD</button>
           <button class="fav-chip" onclick="pickPair('GBP/JPY')">GBP/JPY</button>
           <button class="fav-chip" onclick="pickPair('EUR/USD')">EUR/USD</button>
           <button class="fav-chip" onclick="pickPair('EUR/USD OTC')">EUR/USD OTC</button>
           <button class="fav-chip" onclick="pickPair('USD/JPY OTC')">USD/JPY OTC</button>
-          <button class="fav-chip" onclick="pickPair('GBP/JPY OTC')">GBP/JPY OTC</button>
         </div>
 
-        <div class="api-nudge" id="apiNudge" onclick="switchTab('profile')">
-          🔑 لتشغيل السعر الحي لهذا الزوج: اضغط هنا لإضافة مفتاح Twelve Data API
+        <div class="sim-danger" id="simDanger" onclick="switchTab('profile')">
+          ⚠️ تنبيه مهم: هذا الزوج يعمل حالياً بوضع <strong>محاكاة (SIM)</strong> وليس سعراً حقيقياً!<br/>
+          اضغط هنا لإضافة مفتاح <strong>Twelve Data API</strong> أو اختر زوج <strong>كريبتو حي</strong> (يعمل فوراً بدون API).
+        </div>
+
+        <!-- One-Click Best Opportunity Scanner (Live Crypto) -->
+        <button class="scanner-btn" id="scannerBtn" onclick="scanBestCrypto()">
+          <span>🔎</span>
+          <span id="scannerBtnTxt">مسح أزواج الكريبتو الحية وإيجاد أقوى فرصة الآن</span>
+        </button>
+        <div class="scanner-results" id="scannerResults"></div>
+
+        <!-- Filtering Mode Selector -->
+        <div class="mode-switch">
+          <button class="mode-btn active-sniper" id="modeSniperBtn" onclick="setFilterMode('sniper')">🎯 قنّاص صارم (A+/A فقط)</button>
+          <button class="mode-btn" id="modeFastBtn" onclick="setFilterMode('fast')">⚡ سريع (كل الإشارات)</button>
         </div>
 
         <div class="exp-meta">
@@ -892,14 +1032,15 @@
           <span id="priceText">--</span>
         </div>
         <div class="exp-grid">
-          <button class="exp-btn" data-sec="3" data-lbl="3 sec" data-ar="3 ثوانٍ" onclick="setExpiry(this)">S3</button>
-          <button class="exp-btn active" data-sec="5" data-lbl="5 sec" data-ar="5 ثوانٍ" onclick="setExpiry(this)">S5</button>
+          <button class="exp-btn" data-sec="5" data-lbl="5 sec" data-ar="5 ثوانٍ" onclick="setExpiry(this)">S5</button>
           <button class="exp-btn" data-sec="15" data-lbl="15 sec" data-ar="15 ثانية" onclick="setExpiry(this)">S15</button>
           <button class="exp-btn" data-sec="30" data-lbl="30 sec" data-ar="30 ثانية" onclick="setExpiry(this)">S30</button>
-          <button class="exp-btn" data-sec="60" data-lbl="1 min" data-ar="1 دقيقة" onclick="setExpiry(this)">M1</button>
+          <button class="exp-btn active" data-sec="60" data-lbl="1 min" data-ar="1 دقيقة" onclick="setExpiry(this)">M1</button>
+          <button class="exp-btn" data-sec="120" data-lbl="2 min" data-ar="دقيقتان" onclick="setExpiry(this)">M2</button>
+          <button class="exp-btn" data-sec="180" data-lbl="3 min" data-ar="3 دقائق" onclick="setExpiry(this)">M3</button>
           <button class="exp-btn" data-sec="300" data-lbl="5 min" data-ar="5 دقائق" onclick="setExpiry(this)">M5</button>
-          <button class="exp-btn" data-sec="900" data-lbl="15 min" data-ar="15 دقيقة" onclick="setExpiry(this)">M15</button>
         </div>
+        <div class="exp-warn" id="expWarn">⚠️ فريم 5–15 ثانية عشوائي جداً مقارنة بشموع الدقيقة؛ يُنصح بـ <strong>M1 أو M2</strong> لرفع نسبة النجاح.</div>
 
         <!-- Auto-Refresh Bar -->
         <div class="auto-bar">
@@ -919,24 +1060,24 @@
         </div>
       </div>
 
-      <!-- Main BUY / SELL Signal Card -->
+      <!-- Main BUY / SELL / SKIP Signal Card -->
       <div class="signal-card" id="signalCard">
         <div class="sig-decoding-bar">
-          <span id="lblEngine">Decoding at level <strong>Astra Pro</strong></span>
-          <span id="stepCountTop">0 of 8</span>
+          <span id="lblEngine">محرك القنّاص <strong>MTF 1m+5m</strong></span>
+          <span class="grade-pill" id="gradePill">جاهز</span>
         </div>
 
         <div class="sig-hero">
-          <div class="sig-circle" id="sigCircle">⚡</div>
+          <div class="sig-circle" id="sigCircle">🎯</div>
           <div class="sig-body">
-            <div class="sig-title scanning" id="sigTitle">اضغط تحديث أو فعّل التلقائي</div>
-            <div class="sig-window" id="sigWindow">يعمل على الكريبتو والفوركس والذهب وأزواج OTC</div>
+            <div class="sig-title scanning" id="sigTitle">اضغط تحديث أو مسح الفرص</div>
+            <div class="sig-window" id="sigWindow">يفحص 8 مؤشرات حقيقية على فريم 1m و 5m لتقليل الخسارة</div>
           </div>
         </div>
 
         <div class="strength-wrap">
           <div class="strength-top">
-            <span id="lblStrength">قوة الإشارة (Signal strength)</span>
+            <span id="lblStrength">درجة التوافق (Confluence)</span>
             <span class="strength-lbl" id="strengthLbl">--</span>
           </div>
           <div class="strength-bar">
@@ -948,14 +1089,14 @@
 
         <button class="refresh-btn" id="refreshBtn" onclick="runSignal(false)">
           <div class="refresh-prog" id="refreshProg"></div>
-          <span class="refresh-txt" id="refreshTxt">تحديث الإشارة · Refresh signal</span>
+          <span class="refresh-txt" id="refreshTxt">تحليل الزوج الآن · Analyze Pair</span>
         </button>
       </div>
 
       <!-- 8 Technical Readings -->
       <div class="readings-bar hide-compact">
-        <span id="lblReadings">القراءات الفنية · Readings</span>
-        <span id="checksCounter">0 of 8</span>
+        <span id="lblReadings">فحوصات القنّاص الثمانية (MTF Confluence)</span>
+        <span id="checksCounter">0 / 8</span>
       </div>
       <div class="readings-grid hide-compact" id="readingsGrid"></div>
     </div>
@@ -963,13 +1104,13 @@
     <!-- TAB 2: LEARN / CHECKLIST -->
     <div class="tab-view" id="tab-learn">
       <div class="card">
-        <div style="font-size:13.5px;font-weight:800;color:#5eead4;margin-bottom:8px;">قواعد التداول المنضبط مع التحديث التلقائي</div>
+        <div style="font-size:13.5px;font-weight:800;color:#5eead4;margin-bottom:8px;">كيف تقلل الخسارة لأقل حد في v5؟</div>
         <div style="display:flex;flex-direction:column;gap:7px;">
-          <label class="chk-row"><input type="checkbox" /> <span>ادخل على إشارات <strong>قوية (Strong)</strong> المتوافقة مع EMA 50/200</span></label>
-          <label class="chk-row"><input type="checkbox" /> <span>على أزواج <strong>OTC</strong>: راقب شمعة Pocket Option بصرياً لتأكيد عدم وجود شمعة انفجارية معاكسة</span></label>
-          <label class="chk-row"><input type="checkbox" /> <span>لأزواج <strong>الكريبتو</strong>: الأسعار حية مباشرة من Binance بدون حاجة لمفتاح API</span></label>
-          <label class="chk-row"><input type="checkbox" /> <span>لأزواج <strong>الفوركس والذهب</strong>: يمكنك ضبط مدة الكاش من صفحة الإعدادات بما يناسب رصيد Twelve Data</span></label>
-          <label class="chk-row"><input type="checkbox" /> <span>ثبّت مبلغ الصفقة (1%–2%) وتوقف فوراً عند 3 خسائر متتالية</span></label>
+          <label class="chk-row"><input type="checkbox" /> <span>لا تتداول أبداً عندما تظهر شارة <strong>SIM</strong> — أضف مفتاح Twelve Data أو استخدم أزواج الكريبتو الحية</span></label>
+          <label class="chk-row"><input type="checkbox" /> <span>استخدم زر <strong>🔎 مسح الكريبتو</strong> بدل الانتظار على زوج ضعيف، وادخل فقط على صفقات <strong>A+</strong> أو <strong>A</strong></span></label>
+          <label class="chk-row"><input type="checkbox" /> <span>اختر مدة صفقة <strong>M1</strong> أو <strong>M2</strong> وتجنب S5 لأن شموع الدقيقة لا تتنبأ بتذبذب 5 ثوانٍ</span></label>
+          <label class="chk-row"><input type="checkbox" /> <span>تأكد أن فريم <strong>5m</strong> و <strong>1m</strong> متطابقان بنفس الاتجاه (الأيقونتان باللون نفسه)</span></label>
+          <label class="chk-row"><input type="checkbox" /> <span>التزم بمبلغ ثابت لكل صفقة وتوقف فور 3 خسائر متتالية</span></label>
         </div>
         <button class="sec-btn" style="margin-top:8px;" onclick="clearLearn()">تصفير القائمة</button>
       </div>
@@ -981,7 +1122,7 @@
         <div style="font-size:14px;font-weight:800;color:#fde68a;" id="tgUserName">إعدادات Twelve Data API</div>
         <div style="font-size:11px;color:var(--muted);margin:3px 0 8px;" id="tgStatus">جاهز للعمل داخل تيليجرام والمتصفح</div>
 
-        <label style="font-size:11.5px;color:#cbd5e1;font-weight:700;" for="tdKey">مفتاح Twelve Data API (للذهب والفوركس الحي):</label>
+        <label style="font-size:11.5px;color:#cbd5e1;font-weight:700;" for="tdKey">مفتاح Twelve Data API (ضروري للذهب والفوركس الحي):</label>
         <input class="inp" id="tdKey" type="text" placeholder="الصق مفتاح API هنا (مثال: 9a4b8c...)" autocomplete="off" />
 
         <div class="btn-row-2">
@@ -992,12 +1133,12 @@
         <div class="status-box" id="apiStatusBox"></div>
 
         <div class="hint-txt">
-          • تحصل على المفتاح من لوحة تحكم <strong>twelvedata.com</strong> ← قسم <strong>API Keys</strong>.<br/>
-          • مدة الكاش الحالية: <strong id="activeCacheLbl" style="color:#fde68a;">25 ثانية</strong> · طلبات Twelve Data بهذه الجلسة: <strong id="tdUsageTxt" style="color:#5eead4;">0</strong>
+          • افتح <strong>twelvedata.com</strong> ← <strong>API Keys</strong> وانسخ مفتاحك هنا حتى تتحول أزواج الفوركس والذهب من <code>SIM</code> إلى <code>LIVE · 12Data</code>.<br/>
+          • مدة الكاش الحالية: <strong id="activeCacheLbl" style="color:#fde68a;">25 ثانية</strong> · طلبات الجلسة: <strong id="tdUsageTxt" style="color:#5eead4;">0</strong>
         </div>
       </div>
 
-      <!-- NEW: Dedicated Cache Duration Control Card -->
+      <!-- Cache Duration Control Card -->
       <div class="card">
         <div style="font-size:13.5px;font-weight:800;color:#5eead4;margin-bottom:3px;" id="lblCacheTitle">مدة الكاش (التخزين المؤقت لـ Twelve Data)</div>
         <div style="font-size:11px;color:var(--muted);" id="lblCacheSub">اختر المدة بالثواني أو اكتب أي رقم (0 = بدون كاش وتحديث مباشر دائماً):</div>
@@ -1024,13 +1165,17 @@
       </div>
 
       <div class="card">
-        <div style="font-size:13px;font-weight:800;color:#5eead4;margin-bottom:4px;">إعدادات OTC والتنبيهات</div>
+        <div style="font-size:13px;font-weight:800;color:#5eead4;margin-bottom:4px;">إعدادات الفلتر والتنبيهات</div>
+        <div class="toggle-line">
+          <span>منع الدخول عكس اتجاه EMA 200 على فريم 5 دقائق</span>
+          <input type="checkbox" id="emaFilterChk" checked onchange="savePrefs()" style="width:18px;height:18px;accent-color:#14b8a6;" />
+        </div>
         <div class="toggle-line">
           <span>ربط أزواج OTC بالسعر الحي كمرجع (عند توفر API / Binance)</span>
           <input type="checkbox" id="otcRefChk" checked onchange="savePrefs()" style="width:18px;height:18px;accent-color:#14b8a6;" />
         </div>
         <div class="toggle-line">
-          <span>تنبيه صوتي عند كل إشارة جديدة</span>
+          <span>تنبيه صوتي عند ظهور إشارة قوية (A+ / A)</span>
           <input type="checkbox" id="soundChk" checked onchange="syncSound()" style="width:18px;height:18px;accent-color:#14b8a6;" />
         </div>
         <div class="toggle-line">
@@ -1044,20 +1189,18 @@
   <!-- Bottom Navigation -->
   <div class="nav">
     <div class="nav-inner">
-      <button class="nav-item active" id="nav-signals" onclick="switchTab('signals')"><span>📊</span><span id="navSignalsTxt">الإشارات</span></button>
+      <button class="nav-item active" id="nav-signals" onclick="switchTab('signals')"><span>🎯</span><span id="navSignalsTxt">الإشارات</span></button>
       <button class="nav-item" id="nav-learn" onclick="switchTab('learn')"><span>🎓</span><span id="navLearnTxt">القواعد</span></button>
       <button class="nav-item" id="nav-profile" onclick="switchTab('profile')"><span>🔑</span><span id="navProfileTxt">API والإعدادات</span></button>
     </div>
   </div>
 
   <script>
-    // Safe Storage Wrapper
     const store = {
       get(k, d) { try { const v = localStorage.getItem(k); return v !== null ? JSON.parse(v) : d; } catch(e) { return d; } },
       set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} }
     };
 
-    // Telegram WebApp Safe Init
     let tg = null;
     function initTG() {
       try {
@@ -1086,7 +1229,6 @@
       } catch(e) {}
     }
 
-    // Complete Pair Catalog: Crypto (Binance LIVE) + Forex/Gold (Twelve Data LIVE) + OTC
     const PAIRS = [
       { value: 'BTCUSDT', label: 'BTC/USD — Bitcoin (حي)', cat: 'crypto', ref: 'BTCUSDT', base: 96500 },
       { value: 'ETHUSDT', label: 'ETH/USD — Ethereum (حي)', cat: 'crypto', ref: 'ETHUSDT', base: 3450 },
@@ -1133,12 +1275,14 @@
       lang: store.get('astra3_lang', 'ar'),
       cat: 'all',
       selectedPair: store.get('astra3_pair', 'BTCUSDT'),
+      filterMode: store.get('astra5_mode', 'sniper'),
+      emaStrict: store.get('astra5_ema_strict', true),
       wins: store.get('astra3_wins', 0),
       losses: store.get('astra3_losses', 0),
       hist: store.get('astra3_hist', []),
-      expSec: 5,
-      expLblEn: '5 sec',
-      expLblAr: '5 ثوانٍ',
+      expSec: 60,
+      expLblEn: '1 min',
+      expLblAr: '1 دقيقة',
       sound: store.get('astra3_sound', true),
       otcUseRef: store.get('astra3_otc_ref', true),
       hapticOn: store.get('astra3_haptic', true),
@@ -1150,8 +1294,8 @@
       autoRem: 15,
       autoTicker: null,
       busy: false,
-      entryTimer: null,
-      cooldownTimer: null
+      scanning: false,
+      entryTimer: null
     };
 
     const tdCache = {};
@@ -1164,8 +1308,8 @@
     function populatePairs() {
       const sel = document.getElementById('pairSelect');
       const groups = [
-        { cat: 'crypto', title: '🔥 Crypto Live (Binance مباشر)' },
-        { cat: 'forex', title: '💱 Forex & Gold (Twelve Data)' },
+        { cat: 'crypto', title: '🔥 Crypto Live (Binance مباشر — بدون API)' },
+        { cat: 'forex', title: '💱 Forex & Gold (Twelve Data API)' },
         { cat: 'otc', title: '⚡ Pocket Option OTC' }
       ];
       let html = '';
@@ -1193,14 +1337,16 @@
       haptic('light');
     }
 
-    function pickPair(val) {
+    function pickPair(val, triggerRun) {
       state.cat = 'all';
       document.querySelectorAll('.cat-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-cat') === 'all'));
       state.selectedPair = val;
       store.set('astra3_pair', val);
       populatePairs();
       haptic('light');
-      if (state.autoOn && !state.busy) {
+      if (triggerRun && !state.busy) {
+        runSignal(false);
+      } else if (state.autoOn && !state.busy) {
         state.autoRem = state.autoSec;
         runSignal(true);
       }
@@ -1216,44 +1362,53 @@
     function updatePairBadges() {
       const p = getPairObj(state.selectedPair);
       const badge = document.getElementById('feedBadge');
-      const nudge = document.getElementById('apiNudge');
+      const danger = document.getElementById('simDanger');
       const apiBtn = document.getElementById('apiQuickBtn');
       const hasKey = state.apiKey.trim().length > 6;
 
-      apiBtn.className = 'pill-btn' + (hasKey ? ' api-ok' : '');
+      apiBtn.className = 'pill-btn ' + (hasKey ? 'api-ok' : 'api-warn');
       apiBtn.textContent = hasKey ? 'API ✓' : 'API +';
 
       if (p.cat === 'crypto') {
         badge.textContent = 'LIVE · Binance';
         badge.className = 'feed-badge live';
-        nudge.classList.remove('show');
+        danger.classList.remove('show');
       } else if (p.cat === 'forex') {
         if (hasKey) {
           badge.textContent = 'LIVE · 12Data';
           badge.className = 'feed-badge live';
-          nudge.classList.remove('show');
+          danger.classList.remove('show');
         } else {
-          badge.textContent = 'SIM (أضف API)';
+          badge.textContent = 'SIM (غير حقيقي)';
           badge.className = 'feed-badge sim';
-          nudge.classList.add('show');
+          danger.classList.add('show');
         }
       } else {
         if (state.otcUseRef && (p.ref.endsWith('USDT') || hasKey)) {
           badge.textContent = 'OTC · LIVE REF';
           badge.className = 'feed-badge ref';
+          danger.classList.remove('show');
         } else {
-          badge.textContent = 'OTC · ENGINE';
+          badge.textContent = 'OTC · SIM';
           badge.className = 'feed-badge sim';
+          danger.classList.add('show');
         }
-        nudge.classList.remove('show');
       }
 
       document.querySelectorAll('.fav-chip').forEach(ch => {
-        ch.classList.toggle('active', ch.textContent.trim() === p.value || ch.getAttribute('onclick').includes(`'${p.value}'`));
+        ch.classList.toggle('active', ch.getAttribute('onclick').includes(`'${p.value}'`));
       });
     }
 
-    // Cache Settings UI & Logic
+    function setFilterMode(mode) {
+      state.filterMode = mode;
+      store.set('astra5_mode', mode);
+      document.getElementById('modeSniperBtn').className = 'mode-btn' + (mode === 'sniper' ? ' active-sniper' : '');
+      document.getElementById('modeFastBtn').className = 'mode-btn' + (mode === 'fast' ? ' active-fast' : '');
+      haptic('light');
+    }
+
+    // Cache Controls
     function syncCacheUI() {
       const inp = document.getElementById('cacheSecInp');
       if (inp) inp.value = state.cacheSec;
@@ -1262,11 +1417,9 @@
       });
       const lbl = document.getElementById('activeCacheLbl');
       if (lbl) {
-        if (state.lang === 'ar') {
-          lbl.textContent = state.cacheSec === 0 ? 'بدون كاش (0 ثانية)' : `${state.cacheSec} ثانية`;
-        } else {
-          lbl.textContent = state.cacheSec === 0 ? 'Off (0s)' : `${state.cacheSec}s`;
-        }
+        lbl.textContent = state.lang === 'ar'
+          ? (state.cacheSec === 0 ? 'بدون كاش (0 ثانية)' : `${state.cacheSec} ثانية`)
+          : (state.cacheSec === 0 ? 'Off (0s)' : `${state.cacheSec}s`);
       }
     }
 
@@ -1277,8 +1430,8 @@
       const box = document.getElementById('cacheStatusBox');
       box.className = 'status-box ok';
       box.textContent = sec === 0
-        ? '✓ تم إيقاف الكاش (0 ثانية) — سيتم جلب سعر مباشر من Twelve Data في كل طلب.'
-        : `✓ تم ضبط مدة الكاش على ${sec} ثانية بنجاح.`;
+        ? '✓ تم إيقاف الكاش (0 ثانية) — جلب مباشر دائماً.'
+        : `✓ تم ضبط مدة الكاش على ${sec} ثانية.`;
       haptic('light');
     }
 
@@ -1287,7 +1440,7 @@
       const box = document.getElementById('cacheStatusBox');
       if (isNaN(raw) || raw < 0 || raw > 600) {
         box.className = 'status-box err';
-        box.textContent = '✗ يرجى إدخال رقم صحيح بين 0 و 600 ثانية.';
+        box.textContent = '✗ يرجى إدخال رقم بين 0 و 600 ثانية.';
         haptic('error');
         return;
       }
@@ -1295,9 +1448,7 @@
       store.set('astra3_cache_sec', raw);
       syncCacheUI();
       box.className = 'status-box ok';
-      box.textContent = raw === 0
-        ? '✓ تم حفظ الإعداد: بدون كاش (0 ثانية).'
-        : `✓ تم حفظ مدة الكاش الجديدة: ${raw} ثانية.`;
+      box.textContent = raw === 0 ? '✓ تم الحفظ: بدون كاش (0 ثانية).' : `✓ تم حفظ مدة الكاش: ${raw} ثانية.`;
       haptic('success');
     }
 
@@ -1305,37 +1456,41 @@
       Object.keys(tdCache).forEach(k => delete tdCache[k]);
       const box = document.getElementById('cacheStatusBox');
       box.className = 'status-box info';
-      box.textContent = '🧹 تم مسح الكاش المؤقت بنجاح — الإشارة القادمة ستجلب بيانات جديدة مباشرة.';
+      box.textContent = '🧹 تم مسح الكاش المؤقت بنجاح.';
       haptic('medium');
     }
 
-    // 8 Reading Cards Definition
+    // 8 Advanced Sniper Indicator Cards
     const CARDS = [
-      { id: 'c1', ico: '📈', en: 'Trend · EMA 200', ar: 'الاتجاه · EMA 200' },
-      { id: 'c2', ico: '〰️', en: 'EMA 50/200', ar: 'EMA 50/200' },
-      { id: 'c3', ico: '⚡', en: 'Momentum', ar: 'الزخم' },
-      { id: 'c4', ico: '◎', en: 'RSI (7)', ar: 'RSI (7)' },
-      { id: 'c5', ico: '📊', en: 'Bollinger (20,2)', ar: 'بولينجر (20,2)' },
-      { id: 'c6', ico: '📏', en: 'Key Level', ar: 'أقرب مستوى' },
-      { id: 'c7', ico: '🕒', en: 'Session / Feed', ar: 'الجلسة والمصدر' },
-      { id: 'c8', ico: '✓', en: 'Summary', ar: 'الخلاصة النهائية' }
+      { id: 'c1', ico: '🧭', en: '5m Trend (MTF)', ar: 'اتجاه 5m (MTF)' },
+      { id: 'c2', ico: '〰️', en: '1m EMA 20/50/200', ar: 'EMA 20/50/200' },
+      { id: 'c3', ico: '⚡', en: 'MACD (12,26,9)', ar: 'زخم MACD' },
+      { id: 'c4', ico: '◎', en: 'RSI (7) & (14)', ar: 'مؤشر RSI 7/14' },
+      { id: 'c5', ico: '🔀', en: 'Stochastic (5,3,3)', ar: 'تقاطع Stochastic' },
+      { id: 'c6', ico: '📊', en: 'Bollinger + Volatility', ar: 'بولينجر + السيولة' },
+      { id: 'c7', ico: '🕯️', en: 'Candle Price Action', ar: 'سلوك الشمعة' },
+      { id: 'c8', ico: '🧱', en: 'Swing S/R Level', ar: 'مستوى الدعم/المقاومة' }
     ];
 
     function sparkSVG(dir) {
-      let path = 'M2,10 L20,9 L38,11 L56,9 L74,10 L98,10';
+      let path = 'M2,9 L20,9 L38,10 L56,9 L74,9 L98,9';
       let stroke = '#64748b';
       let fill = 'rgba(100,116,139,0.12)';
       if (dir === 'up') {
-        path = 'M2,15 L18,13 L34,14 L52,9 L68,10 L84,5 L98,2';
+        path = 'M2,14 L18,12 L34,13 L52,8 L68,9 L84,4 L98,2';
         stroke = '#22c55e';
         fill = 'rgba(34,197,94,0.16)';
       } else if (dir === 'down') {
-        path = 'M2,2 L18,5 L34,4 L52,10 L68,9 L84,14 L98,16';
+        path = 'M2,2 L18,4 L34,3 L52,9 L68,8 L84,13 L98,14';
         stroke = '#ef4444';
         fill = 'rgba(239,68,68,0.16)';
+      } else if (dir === 'warn') {
+        path = 'M2,8 L22,9 L42,8 L62,9 L82,8 L98,9';
+        stroke = '#f59e0b';
+        fill = 'rgba(245,158,11,0.14)';
       }
-      const area = path + ' L98,18 L2,18 Z';
-      return `<svg class="spark" viewBox="0 0 100 18" preserveAspectRatio="none"><path d="${area}" fill="${fill}"/><path d="${path}" fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+      const area = path + ' L98,16 L2,16 Z';
+      return `<svg class="spark" viewBox="0 0 100 16" preserveAspectRatio="none"><path d="${area}" fill="${fill}"/><path d="${path}" fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
     }
 
     function renderGridBlank() {
@@ -1360,6 +1515,8 @@
       document.getElementById('lossNum').textContent = state.losses;
       document.getElementById('wrText').textContent = `${wr}% (${state.wins}/${total})`;
       document.getElementById('wrFill').style.width = total > 0 ? `${wr}%` : '50%';
+      const last3 = state.hist.slice(-3);
+      document.getElementById('streakWarn').classList.toggle('show', last3.length === 3 && last3.every(x => x === 'loss'));
       store.set('astra3_wins', state.wins);
       store.set('astra3_losses', state.losses);
       store.set('astra3_hist', state.hist);
@@ -1399,6 +1556,7 @@
       state.expSec = parseInt(btn.getAttribute('data-sec'), 10);
       state.expLblEn = btn.getAttribute('data-lbl');
       state.expLblAr = btn.getAttribute('data-ar');
+      document.getElementById('expWarn').classList.toggle('show', state.expSec <= 15);
       haptic('light');
     }
 
@@ -1425,8 +1583,7 @@
         updateAutoUI();
         if (!state.busy) runSignal(true);
         state.autoTicker = setInterval(() => {
-          if (!state.autoOn) return;
-          if (state.busy) return;
+          if (!state.autoOn || state.busy) return;
           state.autoRem--;
           if (state.autoRem <= 0) {
             state.autoRem = state.autoSec;
@@ -1451,7 +1608,6 @@
       haptic('light');
     }
 
-    // Audio Beep
     function playTone(isBuy) {
       if (!state.sound) return;
       try {
@@ -1460,32 +1616,96 @@
         const o = ctx.createOscillator();
         const g = ctx.createGain();
         o.type = 'sine';
-        o.frequency.setValueAtTime(isBuy ? 880 : 490, ctx.currentTime);
+        o.frequency.setValueAtTime(isBuy ? 920 : 500, ctx.currentTime);
         g.gain.setValueAtTime(0.08, ctx.currentTime);
-        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
         o.connect(g); g.connect(ctx.destination);
-        o.start(); o.stop(ctx.currentTime + 0.18);
+        o.start(); o.stop(ctx.currentTime + 0.22);
       } catch(e) {}
     }
 
-    // Technical Indicators Math
-    function calcEMA(arr, period) {
-      if (!arr.length) return 0;
+    // ==================== TECHNICAL MATH ENGINE (v5 SNIPER) ====================
+    function calcEMASeries(arr, period) {
+      if (!arr.length) return [];
       const k = 2 / (period + 1);
-      let e = arr[0];
-      for (let i = 1; i < arr.length; i++) e = arr[i] * k + e * (1 - k);
-      return e;
+      const out = [arr[0]];
+      for (let i = 1; i < arr.length; i++) {
+        out.push(arr[i] * k + out[i - 1] * (1 - k));
+      }
+      return out;
     }
 
-    function calcRSI(closes, period = 7) {
+    function calcEMA(arr, period) {
+      const s = calcEMASeries(arr, period);
+      return s.length ? s[s.length - 1] : 0;
+    }
+
+    function calcRSI(closes, period) {
       if (closes.length <= period) return 50;
-      let g = 0, l = 0;
-      for (let i = closes.length - period; i < closes.length; i++) {
+      let gains = 0, losses = 0;
+      for (let i = 1; i <= period; i++) {
         const d = closes[i] - closes[i - 1];
-        if (d >= 0) g += d; else l -= d;
+        if (d >= 0) gains += d; else losses -= d;
       }
-      if (l === 0) return 96;
-      return 100 - (100 / (1 + (g / period) / (l / period)));
+      let avgG = gains / period;
+      let avgL = losses / period;
+      for (let i = period + 1; i < closes.length; i++) {
+        const d = closes[i] - closes[i - 1];
+        const g = d > 0 ? d : 0;
+        const l = d < 0 ? -d : 0;
+        avgG = (avgG * (period - 1) + g) / period;
+        avgL = (avgL * (period - 1) + l) / period;
+      }
+      if (avgL === 0) return 100;
+      const rs = avgG / avgL;
+      return 100 - (100 / (1 + rs));
+    }
+
+    function calcMACD(closes) {
+      if (closes.length < 35) return { hist: 0, prevHist: 0, macd: 0, signal: 0 };
+      const e12 = calcEMASeries(closes, 12);
+      const e26 = calcEMASeries(closes, 26);
+      const macdLine = e12.map((v, i) => v - e26[i]);
+      const sigLine = calcEMASeries(macdLine, 9);
+      const n = macdLine.length - 1;
+      return {
+        macd: macdLine[n],
+        signal: sigLine[n],
+        hist: macdLine[n] - sigLine[n],
+        prevHist: macdLine[n - 1] - sigLine[n - 1]
+      };
+    }
+
+    function calcStoch(highs, lows, closes, kPeriod = 5, smooth = 3, dPeriod = 3) {
+      if (closes.length < kPeriod + smooth + dPeriod) return { k: 50, d: 50, prevK: 50, prevD: 50 };
+      const rawK = [];
+      for (let i = kPeriod - 1; i < closes.length; i++) {
+        let hh = -Infinity, ll = Infinity;
+        for (let j = i - kPeriod + 1; j <= i; j++) {
+          if (highs[j] > hh) hh = highs[j];
+          if (lows[j] < ll) ll = lows[j];
+        }
+        rawK.push(hh === ll ? 50 : ((closes[i] - ll) / (hh - ll)) * 100);
+      }
+      const sma = (arr, p) => {
+        const res = [];
+        for (let i = p - 1; i < arr.length; i++) {
+          let sum = 0;
+          for (let j = i - p + 1; j <= i; j++) sum += arr[j];
+          res.push(sum / p);
+        }
+        return res;
+      };
+      const kLine = sma(rawK, smooth);
+      const dLine = sma(kLine, dPeriod);
+      const kn = kLine.length - 1;
+      const dn = dLine.length - 1;
+      return {
+        k: kLine[kn] ?? 50,
+        d: dLine[dn] ?? 50,
+        prevK: kLine[kn - 1] ?? 50,
+        prevD: dLine[dn - 1] ?? 50
+      };
     }
 
     function calcBB(closes, period = 20, mult = 2) {
@@ -1493,50 +1713,250 @@
       const mean = slice.reduce((a, b) => a + b, 0) / slice.length;
       const variance = slice.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / slice.length;
       const sd = Math.sqrt(variance);
-      return { upper: mean + mult * sd, mid: mean, lower: mean - mult * sd };
+      return {
+        upper: mean + mult * sd,
+        mid: mean,
+        lower: mean - mult * sd,
+        widthPct: mean > 0 ? ((4 * sd) / mean) * 100 : 0
+      };
     }
 
-    // Persistent OTC Continuous Candle Stream
+    function calcATR(highs, lows, closes, period = 14) {
+      if (closes.length <= period) return 0;
+      let sum = 0;
+      for (let i = closes.length - period; i < closes.length; i++) {
+        const tr = Math.max(
+          highs[i] - lows[i],
+          Math.abs(highs[i] - closes[i - 1]),
+          Math.abs(lows[i] - closes[i - 1])
+        );
+        sum += tr;
+      }
+      return sum / period;
+    }
+
+    function resampleTo5m(opens, highs, lows, closes) {
+      const o5 = [], h5 = [], l5 = [], c5 = [];
+      for (let i = 0; i + 4 < closes.length; i += 5) {
+        o5.push(opens[i]);
+        h5.push(Math.max(...highs.slice(i, i + 5)));
+        l5.push(Math.min(...lows.slice(i, i + 5)));
+        c5.push(closes[i + 4]);
+      }
+      return { opens: o5, highs: h5, lows: l5, closes: c5 };
+    }
+
+    // Core Sniper Evaluation Engine (Pure deterministic math on real candles)
+    function evaluateSniper(m1, m5, pairObj, isAr) {
+      const o = m1.opens, h = m1.highs, l = m1.lows, c = m1.closes;
+      const n = c.length - 1;
+      const last = c[n];
+
+      // 1. MTF 5-Minute Trend Filter (EMA 20 vs EMA 50/100 on 5m)
+      const c5 = (m5 && m5.closes && m5.closes.length >= 25) ? m5.closes : resampleTo5m(o, h, l, c).closes;
+      const ema5mFast = calcEMA(c5, 14);
+      const ema5mSlow = calcEMA(c5, Math.min(c5.length, 50));
+      const mtf5mLast = c5[c5.length - 1];
+      const mtfUp = mtf5mLast >= ema5mFast && ema5mFast >= ema5mSlow;
+      const mtfDown = mtf5mLast <= ema5mFast && ema5mFast <= ema5mSlow;
+      const mtfDir = mtfUp ? 'up' : mtfDown ? 'down' : 'flat';
+
+      // 2. 1m EMA Ribbon (20 / 50 / 200)
+      const ema20 = calcEMA(c, 20);
+      const ema50 = calcEMA(c, 50);
+      const ema200 = calcEMA(c, Math.min(c.length, 150));
+      const ema1mUp = last > ema50 && ema20 > ema50 && last > ema200;
+      const ema1mDown = last < ema50 && ema20 < ema50 && last < ema200;
+      const ema1mDir = ema1mUp ? 'up' : ema1mDown ? 'down' : (last >= ema200 ? 'up' : 'down');
+
+      // 3. MACD (12,26,9) Histogram + Expanding Slope
+      const macd = calcMACD(c);
+      const macdUp = macd.hist > 0 && macd.hist >= macd.prevHist;
+      const macdDown = macd.hist < 0 && macd.hist <= macd.prevHist;
+      const macdDir = macdUp ? 'up' : macdDown ? 'down' : 'flat';
+
+      // 4. Dual RSI (7 & 14)
+      const rsi7 = calcRSI(c, 7);
+      const rsi14 = calcRSI(c, 14);
+      let rsiDir = 'flat';
+      let rsiLabel = `${Math.round(rsi7)} / ${Math.round(rsi14)}`;
+      if (rsi7 <= 28) { rsiDir = 'up'; rsiLabel += isAr ? ' (تشبع بيع)' : ' (OS)'; }
+      else if (rsi7 >= 72) { rsiDir = 'down'; rsiLabel += isAr ? ' (تشبع شراء)' : ' (OB)'; }
+      else if (rsi14 >= 53 && rsi7 < 72 && rsi7 > 45) { rsiDir = 'up'; }
+      else if (rsi14 <= 47 && rsi7 > 28 && rsi7 < 55) { rsiDir = 'down'; }
+
+      // 5. Stochastic (5, 3, 3) Crossover & Zone
+      const stoch = calcStoch(h, l, c, 5, 3, 3);
+      const stochUp = (stoch.k > stoch.d && stoch.k < 80) || (stoch.k <= 22 && stoch.k > stoch.prevK);
+      const stochDown = (stoch.k < stoch.d && stoch.k > 20) || (stoch.k >= 78 && stoch.k < stoch.prevK);
+      const stochDir = stochUp ? 'up' : stochDown ? 'down' : 'flat';
+
+      // 6. Bollinger Bands (20,2) + Dead Market / Volatility Filter
+      const bb = calcBB(c, 20, 2);
+      const atr = calcATR(h, l, c, 14);
+      const atrPct = last > 0 ? (atr / last) * 100 : 0;
+      const isFlatMarket = bb.widthPct < 0.035 && atrPct < 0.012;
+      let bbDir = 'flat';
+      let bbLabel = isAr ? 'وسط القناة' : 'Mid Band';
+      if (isFlatMarket) {
+        bbDir = 'warn';
+        bbLabel = isAr ? 'سوق ميت/ضيق ⚠️' : 'Flat Squeeze ⚠️';
+      } else if (last <= bb.lower) {
+        bbDir = 'up';
+        bbLabel = isAr ? 'ارتداد حد سفلي ↑' : 'Lower Band ↑';
+      } else if (last >= bb.upper) {
+        bbDir = 'down';
+        bbLabel = isAr ? 'ارتداد حد علوي ↓' : 'Upper Band ↓';
+      } else if (last > bb.mid && c[n - 1] <= bb.mid) {
+        bbDir = 'up';
+        bbLabel = isAr ? 'اختراق الوسط ↑' : 'Mid Cross ↑';
+      } else if (last < bb.mid && c[n - 1] >= bb.mid) {
+        bbDir = 'down';
+        bbLabel = isAr ? 'كسر الوسط ↓' : 'Mid Cross ↓';
+      }
+
+      // 7. Candle Price Action (Closed Candle n-1 + Current Forming n)
+      const ci = n - 1; // last confirmed closed candle
+      const body = Math.abs(c[ci] - o[ci]);
+      const range = Math.max(1e-9, h[ci] - l[ci]);
+      const upperWick = h[ci] - Math.max(o[ci], c[ci]);
+      const lowerWick = Math.min(o[ci], c[ci]) - l[ci];
+      const bullCandle = c[ci] > o[ci];
+      const bullPin = lowerWick > body * 1.4 && lowerWick > range * 0.45;
+      const bearPin = upperWick > body * 1.4 && upperWick > range * 0.45;
+      const isDoji = body < range * 0.14;
+      let paDir = 'flat';
+      let paLabel = isAr ? 'شمعة مترددة' : 'Indecisive';
+      if (bullPin) { paDir = 'up'; paLabel = isAr ? 'ذيل رفض سفلي ↑' : 'Bull Rejection ↑'; }
+      else if (bearPin) { paDir = 'down'; paLabel = isAr ? 'ذيل رفض علوي ↓' : 'Bear Rejection ↓'; }
+      else if (isDoji) { paDir = 'warn'; paLabel = isAr ? 'دوجي ضعيفة ⚠️' : 'Weak Doji ⚠️'; }
+      else if (bullCandle && body > range * 0.5) { paDir = 'up'; paLabel = isAr ? 'شمعة زخم صاعد ↑' : 'Strong Bull ↑'; }
+      else if (!bullCandle && body > range * 0.5) { paDir = 'down'; paLabel = isAr ? 'شمعة زخم هابط ↓' : 'Strong Bear ↓'; }
+
+      // 8. Swing Support / Resistance Proximity (Last 40 bars)
+      const lookH = Math.max(...h.slice(-40, -1));
+      const lookL = Math.min(...l.slice(-40, -1));
+      const span = Math.max(1e-9, lookH - lookL);
+      const posInRange = (last - lookL) / span; // 0 = at support, 1 = at resistance
+      let srDir = 'flat';
+      let srLabel = isAr ? 'منتصف النطاق' : 'Mid Range';
+      if (posInRange <= 0.28) { srDir = 'up'; srLabel = isAr ? 'قرب منطقة دعم ↑' : 'Near Support ↑'; }
+      else if (posInRange >= 0.72) { srDir = 'down'; srLabel = isAr ? 'قرب مقاومة ↓' : 'Near Resist ↓'; }
+
+      // Tally Weighted Votes + Count Aligned Checks (out of 8)
+      const dirs = [mtfDir, ema1mDir, macdDir, rsiDir, stochDir, bbDir, paDir, srDir];
+      const weights = [2.2, 1.8, 1.6, 1.4, 1.4, 1.3, 1.3, 1.0];
+      let bullW = 0, bearW = 0, bullCnt = 0, bearCnt = 0;
+
+      dirs.forEach((d, idx) => {
+        if (d === 'up') { bullW += weights[idx]; bullCnt++; }
+        else if (d === 'down') { bearW += weights[idx]; bearCnt++; }
+      });
+
+      const isBuyLean = bullW >= bearW;
+      const winCnt = isBuyLean ? bullCnt : bearCnt;
+      const loseCnt = isBuyLean ? bearCnt : bullCnt;
+      const netDominance = (bullW + bearW) > 0 ? Math.abs(bullW - bearW) / (bullW + bearW) : 0;
+
+      // Strict EMA 200 / MTF Alignment Check
+      const against5m = state.emaStrict && ((isBuyLean && mtfDir === 'down') || (!isBuyLean && mtfDir === 'up'));
+      // Prevent buying directly into extreme resistance + overbought or selling into extreme support + oversold
+      const trapWarning = (isBuyLean && rsi7 > 78 && posInRange > 0.85) || (!isBuyLean && rsi7 < 22 && posInRange < 0.15);
+
+      // Grade Assignment
+      let grade = 'C';
+      let scorePct = Math.round(50 + netDominance * 46);
+      if (!isFlatMarket && !against5m && !trapWarning && winCnt >= 6 && loseCnt <= 1) {
+        grade = 'A+';
+        scorePct = Math.min(95, Math.max(85, scorePct));
+      } else if (!isFlatMarket && !against5m && winCnt >= 5 && loseCnt <= 2) {
+        grade = 'A';
+        scorePct = Math.min(86, Math.max(76, scorePct));
+      } else if (!isFlatMarket && winCnt >= 4 && winCnt > loseCnt) {
+        grade = 'B';
+        scorePct = Math.min(74, Math.max(62, scorePct));
+      } else {
+        grade = 'C';
+        scorePct = Math.min(58, Math.max(40, scorePct));
+      }
+
+      // Skip Reason in Sniper Mode
+      let skipReason = '';
+      if (isFlatMarket) skipReason = isAr ? 'السوق ميت ومتذبذب (ضيق البولينجر) — خطر خسارة عالية.' : 'Flat low-volatility market — high chop risk.';
+      else if (against5m) skipReason = isAr ? 'تعارض بين فريم 5 دقائق و1 دقيقة (فلتر الاتجاه منع الصفقة).' : 'Conflict between 5m and 1m trend.';
+      else if (trapWarning) skipReason = isAr ? 'السعر في تشبع متطرف قرب دعم/مقاومة — احتمال انعكاس مفاجئ.' : 'Extreme exhaustion at S/R level.';
+      else if (grade === 'B' || grade === 'C') skipReason = isAr ? `توافق غير كافٍ (${winCnt}/8 فقط) — ننتظر 5/8 فأعلى أو امسح أزواج أخرى.` : `Low confluence (${winCnt}/8) — scan other pairs.`;
+
+      const decision = (state.filterMode === 'sniper' && (grade === 'B' || grade === 'C' || isFlatMarket || against5m || trapWarning))
+        ? 'SKIP'
+        : (isBuyLean ? 'BUY' : 'SELL');
+
+      const cards = [
+        { id: 'c1', dir: mtfDir, val: mtfDir === 'up' ? (isAr ? 'صاعد 5m ↑' : '5m Bull ↑') : mtfDir === 'down' ? (isAr ? 'هابط 5m ↓' : '5m Bear ↓') : (isAr ? 'عرضي 5m' : '5m Sideways') },
+        { id: 'c2', dir: ema1mDir, val: ema1mUp ? (isAr ? 'توافق صاعد ↑' : 'Ribbon Up ↑') : ema1mDown ? (isAr ? 'توافق هابط ↓' : 'Ribbon Down ↓') : (last >= ema200 ? (isAr ? 'فوق EMA200 ↑' : '> EMA200 ↑') : (isAr ? 'تحت EMA200 ↓' : '< EMA200 ↓')) },
+        { id: 'c3', dir: macdDir, val: macdUp ? (isAr ? 'زخم متزايد ↑' : 'Expanding ↑') : macdDown ? (isAr ? 'زخم هابط ↓' : 'Expanding ↓') : (isAr ? 'زخم ضعيف' : 'Weak MACD') },
+        { id: 'c4', dir: rsiDir, val: rsiLabel },
+        { id: 'c5', dir: stochDir, val: `${Math.round(stoch.k)}/${Math.round(stoch.d)} ${stochDir === 'up' ? '↑' : stochDir === 'down' ? '↓' : ''}` },
+        { id: 'c6', dir: bbDir, val: bbLabel },
+        { id: 'c7', dir: paDir, val: paLabel },
+        { id: 'c8', dir: srDir, val: srLabel }
+      ];
+
+      return {
+        decision,
+        lean: isBuyLean ? 'BUY' : 'SELL',
+        grade,
+        scorePct,
+        winCnt,
+        loseCnt,
+        skipReason,
+        last,
+        cards
+      };
+    }
+
+    // Continuous OTC Stream (SIM fallback only)
     function getOTCStream(pairObj) {
       const key = pairObj.value;
       const step = pairObj.base * 0.00035;
       if (!otcStreams[key]) {
         let p = pairObj.base;
         let bias = (Math.random() > 0.5 ? 1 : -1) * step * 0.25;
-        const closes = [], highs = [], lows = [];
-        for (let i = 0; i < 120; i++) {
+        const opens = [], highs = [], lows = [], closes = [];
+        for (let i = 0; i < 160; i++) {
           if (i % 25 === 0) bias = (Math.random() - 0.5) * step * 0.7;
+          const o = p;
           const delta = (Math.random() - 0.5) * step * 2.0 + bias;
           p = Math.max(0.0001, p + delta);
+          opens.push(o);
           closes.push(p);
-          highs.push(p + Math.random() * step * 0.85);
-          lows.push(p - Math.random() * step * 0.85);
+          highs.push(Math.max(o, p) + Math.random() * step * 0.7);
+          lows.push(Math.min(o, p) - Math.random() * step * 0.7);
         }
-        otcStreams[key] = { closes, highs, lows, bias, lastTick: Date.now() };
+        otcStreams[key] = { opens, highs, lows, closes, bias, lastTick: Date.now() };
       } else {
         const st = otcStreams[key];
-        const elapsed = Math.max(1, Math.min(15, Math.round((Date.now() - st.lastTick) / 2000)));
+        const elapsed = Math.max(1, Math.min(12, Math.round((Date.now() - st.lastTick) / 2000)));
         let p = st.closes[st.closes.length - 1];
         for (let i = 0; i < elapsed; i++) {
           if (Math.random() < 0.12) st.bias = (Math.random() - 0.5) * step * 0.85;
+          const o = p;
           const delta = (Math.random() - 0.5) * step * 2.1 + st.bias;
           p = Math.max(0.0001, p + delta);
+          st.opens.push(o);
           st.closes.push(p);
-          st.highs.push(p + Math.random() * step * 0.85);
-          st.lows.push(p - Math.random() * step * 0.85);
-          if (st.closes.length > 140) { st.closes.shift(); st.highs.shift(); st.lows.shift(); }
+          st.highs.push(Math.max(o, p) + Math.random() * step * 0.7);
+          st.lows.push(Math.min(o, p) - Math.random() * step * 0.7);
+          if (st.closes.length > 170) { st.opens.shift(); st.closes.shift(); st.highs.shift(); st.lows.shift(); }
         }
         st.lastTick = Date.now();
       }
-      return {
-        closes: otcStreams[key].closes.slice(),
-        highs: otcStreams[key].highs.slice(),
-        lows: otcStreams[key].lows.slice(),
-        source: 'OTC-SIM'
-      };
+      const st = otcStreams[key];
+      const m1 = { opens: st.opens.slice(), highs: st.highs.slice(), lows: st.lows.slice(), closes: st.closes.slice() };
+      return { m1, m5: resampleTo5m(m1.opens, m1.highs, m1.lows, m1.closes), source: 'SIM' };
     }
 
-    // Fetch Market Candles: Binance Live + Twelve Data Live (Dynamic Cache) + OTC Engine
+    // Fetch Real MTF Data (Binance 1m + 5m + Ticker | Twelve Data 1m + resampled 5m)
     async function fetchMarketData(pairObj) {
       const hasKey = state.apiKey.trim().length > 6;
       const tryBinance = pairObj.cat === 'crypto' || (pairObj.cat === 'otc' && state.otcUseRef && pairObj.ref.endsWith('USDT'));
@@ -1544,29 +1964,27 @@
 
       if (tryBinance) {
         const ctrl = new AbortController();
-        const t = setTimeout(() => ctrl.abort(), 2400);
+        const t = setTimeout(() => ctrl.abort(), 3200);
         try {
           const sym = pairObj.ref;
-          const [kRes, pRes] = await Promise.all([
-            fetch(`https://api.binance.com/api/v3/klines?symbol=${sym}&interval=1m&limit=120`, { signal: ctrl.signal }),
-            fetch(`https://api.binance.com/api/v3/ticker/price?symbol=${sym}`, { signal: ctrl.signal })
+          const [k1Res, k5Res] = await Promise.all([
+            fetch(`https://api.binance.com/api/v3/klines?symbol=${sym}&interval=1m&limit=160`, { signal: ctrl.signal }),
+            fetch(`https://api.binance.com/api/v3/klines?symbol=${sym}&interval=5m&limit=70`, { signal: ctrl.signal })
           ]);
           clearTimeout(t);
-          if (!kRes.ok) throw new Error('binance_fail');
-          const kData = await kRes.json();
-          const closes = kData.map(k => parseFloat(k[4]));
-          const highs = kData.map(k => parseFloat(k[2]));
-          const lows = kData.map(k => parseFloat(k[3]));
-          if (pRes.ok) {
-            const pData = await pRes.json();
-            const liveP = parseFloat(pData.price);
-            if (!isNaN(liveP) && closes.length) {
-              closes[closes.length - 1] = liveP;
-              highs[highs.length - 1] = Math.max(highs[highs.length - 1], liveP);
-              lows[lows.length - 1] = Math.min(lows[lows.length - 1], liveP);
-            }
-          }
-          return { closes, highs, lows, source: pairObj.cat === 'otc' ? 'OTC-REF' : 'LIVE-BINANCE' };
+          if (!k1Res.ok || !k5Res.ok) throw new Error('binance_fail');
+          const [k1, k5] = await Promise.all([k1Res.json(), k5Res.json()]);
+          const parseK = arr => ({
+            opens: arr.map(k => parseFloat(k[1])),
+            highs: arr.map(k => parseFloat(k[2])),
+            lows: arr.map(k => parseFloat(k[3])),
+            closes: arr.map(k => parseFloat(k[4]))
+          });
+          return {
+            m1: parseK(k1),
+            m5: parseK(k5),
+            source: pairObj.cat === 'otc' ? 'OTC-REF' : 'LIVE-BINANCE'
+          };
         } catch(e) {
           clearTimeout(t);
         }
@@ -1580,9 +1998,9 @@
           return { ...tdCache[sym].data, source: pairObj.cat === 'otc' ? 'OTC-REF' : 'LIVE-12DATA' };
         }
         const ctrl = new AbortController();
-        const t = setTimeout(() => ctrl.abort(), 3200);
+        const t = setTimeout(() => ctrl.abort(), 3800);
         try {
-          const url = `https://api.twelvedata.com/time_series?symbol=${encodeURIComponent(sym)}&interval=1min&outputsize=120&apikey=${encodeURIComponent(state.apiKey.trim())}`;
+          const url = `https://api.twelvedata.com/time_series?symbol=${encodeURIComponent(sym)}&interval=1min&outputsize=160&apikey=${encodeURIComponent(state.apiKey.trim())}`;
           const res = await fetch(url, { signal: ctrl.signal });
           clearTimeout(t);
           const data = await res.json();
@@ -1590,13 +2008,16 @@
           document.getElementById('tdUsageTxt').textContent = state.tdCalls;
           if (!data.values || !data.values.length) throw new Error(data.message || 'td_empty');
           const rev = data.values.slice().reverse();
-          const parsed = {
-            closes: rev.map(v => parseFloat(v.close)),
+          const m1 = {
+            opens: rev.map(v => parseFloat(v.open)),
             highs: rev.map(v => parseFloat(v.high)),
-            lows: rev.map(v => parseFloat(v.low))
+            lows: rev.map(v => parseFloat(v.low)),
+            closes: rev.map(v => parseFloat(v.close))
           };
-          if (cacheMs > 0) tdCache[sym] = { ts: now, data: parsed };
-          return { ...parsed, source: pairObj.cat === 'otc' ? 'OTC-REF' : 'LIVE-12DATA' };
+          const m5 = resampleTo5m(m1.opens, m1.highs, m1.lows, m1.closes);
+          const payload = { m1, m5 };
+          if (cacheMs > 0) tdCache[sym] = { ts: now, data: payload };
+          return { ...payload, source: pairObj.cat === 'otc' ? 'OTC-REF' : 'LIVE-12DATA' };
         } catch(e) {
           clearTimeout(t);
           if (tdCache[sym]) {
@@ -1608,7 +2029,62 @@
       return getOTCStream(pairObj);
     }
 
-    // Test Twelve Data API Key directly
+    // ==================== LIVE CRYPTO OPPORTUNITY SCANNER ====================
+    async function scanBestCrypto() {
+      if (state.scanning || state.busy) return;
+      state.scanning = true;
+      haptic('medium');
+
+      const isAr = state.lang === 'ar';
+      const btnTxt = document.getElementById('scannerBtnTxt');
+      const resBox = document.getElementById('scannerResults');
+      btnTxt.textContent = isAr ? '⏳ جاري مسح 11 زوج كريبتو حي (فريم 1m+5m)...' : '⏳ Scanning 11 Live Crypto pairs (1m+5m)...';
+      resBox.classList.remove('show');
+
+      const cryptoPairs = PAIRS.filter(p => p.cat === 'crypto');
+      const results = [];
+
+      await Promise.all(cryptoPairs.map(async p => {
+        try {
+          const market = await fetchMarketData(p);
+          if (market.source !== 'LIVE-BINANCE') return;
+          const ev = evaluateSniper(market.m1, market.m5, p, isAr);
+          results.push({ pair: p, ev });
+        } catch(e) {}
+      }));
+
+      // Rank by Grade (A+ > A > B > C) then scorePct
+      const rankVal = g => g === 'A+' ? 4 : g === 'A' ? 3 : g === 'B' ? 2 : 1;
+      results.sort((a, b) => (rankVal(b.ev.grade) - rankVal(a.ev.grade)) || (b.ev.scorePct - a.ev.scorePct));
+
+      const top3 = results.slice(0, 3);
+      if (top3.length) {
+        resBox.innerHTML = `<div style="font-size:10.5px;color:#c084fc;font-weight:800;padding:0 3px;">${isAr ? 'أقوى 3 فرص حية الآن (اضغط على الزوج لتحليله):' : 'Top 3 Live Setups Right Now (tap to load):'}</div>` +
+          top3.map(item => {
+            const isBuy = item.ev.lean === 'BUY';
+            const tagCls = isBuy ? 'buy' : 'sell';
+            const dirTxt = isBuy ? (isAr ? 'BUY صعود ↑' : 'BUY ↑') : (isAr ? 'SELL هبوط ↓' : 'SELL ↓');
+            return `<div class="scan-row" onclick="pickPair('${item.pair.value}', true)">
+              <div><strong>${item.pair.value.replace('USDT','/USD')}</strong> <span style="color:#8b9bb4;font-size:10.5px;">(${item.ev.winCnt}/8 · ${item.ev.grade})</span></div>
+              <span class="scan-tag ${tagCls}">${dirTxt} · ${item.ev.scorePct}%</span>
+            </div>`;
+          }).join('');
+        resBox.classList.add('show');
+        // Automatically load the #1 strongest pair!
+        haptic('success');
+        state.scanning = false;
+        btnTxt.textContent = isAr ? '🔎 مسح أزواج الكريبتو الحية وإيجاد أقوى فرصة الآن' : '🔎 Scan Live Crypto for Best Setup Now';
+        pickPair(top3[0].pair.value, true);
+        return;
+      } else {
+        resBox.innerHTML = `<div style="font-size:11px;color:#fca5a5;text-align:center;">${isAr ? 'تعذر الاتصال بسيرفر Binance الآن، تحقق من الإنترنت.' : 'Could not reach Binance right now.'}</div>`;
+        resBox.classList.add('show');
+      }
+
+      btnTxt.textContent = isAr ? '🔎 مسح أزواج الكريبتو الحية وإيجاد أقوى فرصة الآن' : '🔎 Scan Live Crypto for Best Setup Now';
+      state.scanning = false;
+    }
+
     async function testTwelveData() {
       const key = document.getElementById('tdKey').value.trim();
       const box = document.getElementById('apiStatusBox');
@@ -1643,19 +2119,9 @@
       }
     }
 
-    function getSessionLabel(pairObj, source) {
-      if (pairObj.cat === 'crypto') return state.lang === 'ar' ? 'كريبتو 24/7' : 'Crypto 24/7';
-      if (pairObj.cat === 'otc') return source === 'OTC-REF' ? 'OTC (Ref)' : 'OTC 24/7';
-      const h = new Date().getUTCHours();
-      if (h >= 7 && h < 12) return state.lang === 'ar' ? 'لندن (نشط)' : 'London';
-      if (h >= 12 && h < 16) return state.lang === 'ar' ? 'لندن + نيويورك' : 'London/NY';
-      if (h >= 16 && h < 21) return state.lang === 'ar' ? 'نيويورك' : 'New York';
-      return state.lang === 'ar' ? 'آسيا' : 'Asian';
-    }
-
     function startEntryCountdown() {
       if (state.entryTimer) clearInterval(state.entryTimer);
-      let sec = 10;
+      let sec = 12;
       const winEl = document.getElementById('sigWindow');
       const render = () => {
         const isAr = state.lang === 'ar';
@@ -1670,7 +2136,7 @@
         if (sec <= 0) {
           clearInterval(state.entryTimer);
           winEl.className = 'sig-window expired';
-          winEl.textContent = state.lang === 'ar' ? 'انتهى وقت الدخول — تحديث تلقائي/يدوي' : 'Entry window closed';
+          winEl.textContent = state.lang === 'ar' ? 'انتهى وقت الدخول — حدّث الإشارة' : 'Entry window closed';
         } else {
           render();
         }
@@ -1681,7 +2147,6 @@
       if (state.busy) return;
       state.busy = true;
       if (state.entryTimer) clearInterval(state.entryTimer);
-      if (state.cooldownTimer) clearInterval(state.cooldownTimer);
       if (!isAuto) haptic('medium');
 
       const isAr = state.lang === 'ar';
@@ -1697,6 +2162,7 @@
       const sFill = document.getElementById('strengthFill');
       const sLbl = document.getElementById('strengthLbl');
       const note = document.getElementById('actionNote');
+      const gPill = document.getElementById('gradePill');
 
       card.className = 'signal-card';
       circle.className = 'sig-circle spin';
@@ -1704,6 +2170,8 @@
       title.className = 'sig-title scanning';
       winEl.className = 'sig-window';
       winEl.textContent = pairObj.value;
+      gPill.className = 'grade-pill';
+      gPill.textContent = '...';
       btn.classList.add('busy');
       sFill.style.width = '0%';
       sLbl.textContent = '...';
@@ -1713,151 +2181,118 @@
       const dataPromise = fetchMarketData(pairObj);
 
       const stagesAr = [
-        '1/8 تحليل بنية السوق...',
-        '2/8 فحص EMA 50 و EMA 200...',
-        '3/8 قياس الزخم اللحظي...',
-        '4/8 فحص تشبع RSI (7)...',
-        '5/8 فحص حدود Bollinger Bands...',
-        '6/8 تحديد الدعم والمقاومة...',
-        '7/8 فحص سيولة الجلسة...',
-        '8/8 استخراج الإشارة النهائية...'
+        '1/8 فحص اتجاه فريم 5 دقائق (MTF)...',
+        '2/8 فحص حزمة EMA 20/50/200...',
+        '3/8 قياس زخم MACD (12,26,9)...',
+        '4/8 فحص RSI المزدوج (7 و 14)...',
+        '5/8 فحص تقاطع Stochastic (5,3,3)...',
+        '6/8 فحص بولينجر وفلتر السوق الميت...',
+        '7/8 قراءة ذيول وسلوك الشمعة...',
+        '8/8 فحص الدعوم والمقاومات...'
       ];
       const stagesEn = [
-        '1/8 Analyzing market...',
-        '2/8 Checking EMA 50/200...',
-        '3/8 Measuring momentum...',
-        '4/8 Checking RSI (7)...',
-        '5/8 Checking Bollinger Bands...',
-        '6/8 Checking key levels...',
-        '7/8 Checking session...',
-        '8/8 Computing final signal...'
+        '1/8 Checking 5m MTF trend...',
+        '2/8 Checking EMA 20/50/200...',
+        '3/8 Measuring MACD momentum...',
+        '4/8 Checking Dual RSI (7 & 14)...',
+        '5/8 Checking Stochastic (5,3,3)...',
+        '6/8 Checking Bollinger & Volatility...',
+        '7/8 Reading candle price action...',
+        '8/8 Checking Swing S/R levels...'
       ];
 
       const market = await dataPromise;
 
       const badge = document.getElementById('feedBadge');
+      const isSimulated = market.source === 'SIM';
       if (market.source === 'LIVE-BINANCE') { badge.textContent = 'LIVE · Binance'; badge.className = 'feed-badge live'; }
       else if (market.source === 'LIVE-12DATA') { badge.textContent = 'LIVE · 12Data'; badge.className = 'feed-badge live'; }
       else if (market.source === 'OTC-REF') { badge.textContent = 'OTC · LIVE REF'; badge.className = 'feed-badge ref'; }
-      else { badge.textContent = pairObj.cat === 'otc' ? 'OTC · ENGINE' : 'SIM'; badge.className = 'feed-badge sim'; }
+      else { badge.textContent = 'SIM (غير حقيقي)'; badge.className = 'feed-badge sim'; }
 
-      const closes = market.closes;
-      const last = closes[closes.length - 1];
-      const dec = last > 100 ? 2 : last > 10 ? 3 : 5;
-      document.getElementById('priceText').textContent = `${isAr ? 'السعر' : 'Price'}: ${last.toFixed(dec)}`;
+      const ev = evaluateSniper(market.m1, market.m5, pairObj, isAr);
+      const dec = ev.last > 100 ? 2 : ev.last > 10 ? 3 : 5;
+      document.getElementById('priceText').textContent = `${isAr ? 'السعر' : 'Price'}: ${ev.last.toFixed(dec)}`;
 
-      const ema50 = calcEMA(closes.slice(-60), 50);
-      const ema200 = calcEMA(closes, Math.min(closes.length, 100));
-      const rsi = calcRSI(closes, 7);
-      const bb = calcBB(closes, 20, 2);
-      const mom = last - closes[Math.max(0, closes.length - 5)];
-      const pipUnit = pairObj.value.includes('JPY') ? 0.01 : pairObj.value.includes('XAU') ? 0.1 : pairObj.value.includes('BTC') ? 10 : 0.0001;
-      const rHigh = Math.max(...market.highs.slice(-20));
-      const rLow = Math.min(...market.lows.slice(-20));
-      const dHigh = Math.max(1, Math.round(Math.abs(rHigh - last) / pipUnit));
-      const dLow = Math.max(1, Math.round(Math.abs(last - rLow) / pipUnit));
-
-      let bull = 0, bear = 0;
-
-      const aboveEma200 = last >= ema200;
-      if (aboveEma200) bull += 1.5; else bear += 1.5;
-
-      const emaCrossUp = ema50 >= ema200;
-      if (emaCrossUp) bull += 1.5; else bear += 1.5;
-
-      const momUp = mom >= 0;
-      if (momUp) bull += 1.5; else bear += 1.5;
-
-      let rsiDir = 'up';
-      if (rsi <= 30) { bull += 2.2; rsiDir = 'up'; }
-      else if (rsi >= 70) { bear += 2.2; rsiDir = 'down'; }
-      else if (rsi >= 50) { bull += 1.0; rsiDir = 'up'; }
-      else { bear += 1.0; rsiDir = 'down'; }
-
-      let bbDir = 'flat';
-      let bbText = isAr ? 'وسط القناة' : 'Mid Band';
-      if (last <= bb.lower) { bull += 2.0; bbDir = 'up'; bbText = isAr ? 'حد سفلي ↑' : 'Lower Band ↑'; }
-      else if (last >= bb.upper) { bear += 2.0; bbDir = 'down'; bbText = isAr ? 'حد علوي ↓' : 'Upper Band ↓'; }
-      else if (last >= bb.mid) { bull += 0.6; bbDir = 'up'; bbText = isAr ? 'فوق الوسط ↑' : 'Above Mid ↑'; }
-      else { bear += 0.6; bbDir = 'down'; bbText = isAr ? 'تحت الوسط ↓' : 'Below Mid ↓'; }
-
-      const nearSupport = dLow <= dHigh;
-      if (nearSupport) bull += 1.0; else bear += 1.0;
-
-      const isBuy = bull >= bear;
-      const dom = Math.abs(bull - bear) / (bull + bear);
-      const isStrong = dom >= 0.36;
-      const strengthPct = isStrong ? Math.min(96, Math.round(76 + dom * 22)) : Math.max(58, Math.round(56 + dom * 40));
-
-      const cardResults = [
-        { id: 'c1', dir: aboveEma200 ? 'up' : 'down', val: aboveEma200 ? (isAr ? 'فوق EMA200 ↑' : 'Above EMA ↑') : (isAr ? 'تحت EMA200 ↓' : 'Below EMA ↓') },
-        { id: 'c2', dir: emaCrossUp ? 'up' : 'down', val: emaCrossUp ? (isAr ? 'صاعد ↑' : 'Bullish ↑') : (isAr ? 'هابط ↓' : 'Bearish ↓') },
-        { id: 'c3', dir: momUp ? 'up' : 'down', val: momUp ? (isAr ? 'زخم صاعد ↑' : 'Up ↑') : (isAr ? 'زخم هابط ↓' : 'Down ↓') },
-        { id: 'c4', dir: rsiDir, val: `${Math.round(rsi)} ${rsi <= 30 ? '⚡' : rsi >= 70 ? '⚡' : ''}` },
-        { id: 'c5', dir: bbDir, val: bbText },
-        { id: 'c6', dir: nearSupport ? 'up' : 'down', val: nearSupport ? `${dLow}p ↑` : `${dHigh}p ↓`, nameOverride: nearSupport ? (isAr ? 'قرب دعم' : 'Near Support') : (isAr ? 'قرب مقاومة' : 'Near Resist') },
-        { id: 'c7', dir: 'flat', val: getSessionLabel(pairObj, market.source) },
-        { id: 'c8', dir: isBuy ? 'up' : 'down', val: isBuy ? (isAr ? 'شراء BUY ↑' : 'BUY ↑') : (isAr ? 'بيع SELL ↓' : 'SELL ↓') }
-      ];
-
-      const stepDelay = isAuto ? 115 : 165;
+      const stepDelay = isAuto ? 95 : 135;
       for (let i = 0; i < 8; i++) {
         title.textContent = isAr ? stagesAr[i] : stagesEn[i];
-        btnTxt.textContent = isAr ? `Astra Pro يحلل · ${i + 1} من 8` : `Analyzing · ${i + 1} of 8`;
+        btnTxt.textContent = isAr ? `فحص القنّاص · ${i + 1} من 8` : `Sniper Scan · ${i + 1} of 8`;
         prog.style.width = `${((i + 1) / 8) * 100}%`;
-        document.getElementById('checksCounter').textContent = `${i + 1} of 8`;
-        document.getElementById('stepCountTop').textContent = `${i + 1} of 8`;
+        document.getElementById('checksCounter').textContent = `${i + 1} / 8`;
 
         await new Promise(r => setTimeout(r, stepDelay));
 
-        const r = cardResults[i];
+        const r = ev.cards[i];
         const cardEl = document.getElementById(r.id);
         cardEl.className = 'r-card ' + (r.dir !== 'flat' ? r.dir : '');
-        if (r.nameOverride) document.getElementById(r.id + '-name').textContent = r.nameOverride;
         document.getElementById(r.id + '-val').textContent = r.val;
         document.getElementById(r.id + '-spark').innerHTML = sparkSVG(r.dir);
       }
 
-      card.className = 'signal-card ' + (isBuy ? 'mode-buy' : 'mode-sell');
-      circle.className = 'sig-circle ' + (isBuy ? 'buy' : 'sell');
-      circle.textContent = isBuy ? '↑' : '↓';
-      title.className = 'sig-title ' + (isBuy ? 'buy' : 'sell');
-      title.textContent = isBuy ? (isAr ? 'BUY صعود' : 'BUY') : (isAr ? 'SELL هبوط' : 'SELL');
+      // Render Grade Pill
+      gPill.textContent = isAr ? `التقييم: ${ev.grade} (${ev.winCnt}/8)` : `Grade ${ev.grade} (${ev.winCnt}/8)`;
+      gPill.className = 'grade-pill ' + (ev.grade === 'A+' ? 'aplus' : ev.grade === 'A' ? 'grade-a' : ev.grade === 'B' ? 'grade-b' : 'grade-c');
 
-      sFill.className = 'strength-fill ' + (isBuy ? 'buy' : 'sell');
-      sFill.style.width = strengthPct + '%';
-      if (isStrong) {
-        sLbl.className = 'strength-lbl ' + (isBuy ? 'strong' : 'strong-sell');
-        sLbl.textContent = isAr ? `قوية · strong (${strengthPct}%)` : `strong (${strengthPct}%)`;
-      } else {
+      if (ev.decision === 'SKIP') {
+        card.className = 'signal-card mode-skip';
+        circle.className = 'sig-circle skip';
+        circle.textContent = '✋';
+        title.className = 'sig-title skip';
+        title.textContent = isAr ? 'تخطي — لا تدخل هذه الشمعة' : 'SKIP — Weak Setup';
+        winEl.className = 'sig-window';
+        winEl.textContent = ev.skipReason;
+        sFill.className = 'strength-fill skip';
+        sFill.style.width = ev.scorePct + '%';
         sLbl.className = 'strength-lbl medium';
-        sLbl.textContent = isAr ? `متوسطة · medium (${strengthPct}%)` : `medium (${strengthPct}%)`;
-      }
-
-      if (isAr) {
-        note.innerHTML = isBuy
-          ? `افتح <span class="buy-word">BUY صعود</span> على <strong>${pairObj.value}</strong> لمدة <strong>${state.expLblAr}</strong>`
-          : `افتح <span class="sell-word">SELL هبوط</span> على <strong>${pairObj.value}</strong> لمدة <strong>${state.expLblAr}</strong>`;
+        sLbl.textContent = `${ev.winCnt}/8 · ${ev.scorePct}%`;
+        note.innerHTML = isAr
+          ? `<span class="warn-word">اضغط "🔎 مسح أزواج الكريبتو" لإيجاد فرصة A+ جاهزة الآن</span>`
+          : `<span class="warn-word">Tap "🔎 Scan Live Crypto" to jump straight to an A+ setup</span>`;
+        haptic('light');
       } else {
-        note.innerHTML = isBuy
-          ? `Open <span class="buy-word">BUY</span> on <strong>${pairObj.value}</strong> for <strong>${state.expLblEn}</strong>`
-          : `Open <span class="sell-word">SELL</span> on <strong>${pairObj.value}</strong> for <strong>${state.expLblEn}</strong>`;
-      }
+        const isBuy = ev.decision === 'BUY';
+        card.className = 'signal-card ' + (isBuy ? 'mode-buy' : 'mode-sell');
+        circle.className = 'sig-circle ' + (isBuy ? 'buy' : 'sell');
+        circle.textContent = isBuy ? '↑' : '↓';
+        title.className = 'sig-title ' + (isBuy ? 'buy' : 'sell');
+        title.textContent = isBuy ? (isAr ? 'BUY صعود' : 'BUY') : (isAr ? 'SELL هبوط' : 'SELL');
 
-      playTone(isBuy);
-      haptic('success');
-      startEntryCountdown();
+        sFill.className = 'strength-fill ' + (isBuy ? 'buy' : 'sell');
+        sFill.style.width = ev.scorePct + '%';
+        const isTop = ev.grade === 'A+' || ev.grade === 'A';
+        sLbl.className = 'strength-lbl ' + (isTop ? (isBuy ? 'strong' : 'strong-sell') : 'medium');
+        sLbl.textContent = `${ev.grade} · ${ev.winCnt}/8 (${ev.scorePct}%)`;
+
+        if (isSimulated) {
+          note.innerHTML = `<span class="warn-word">⚠️ تحذير: بيانات محاكاة (SIM) — أضف Twelve Data API أو اختر كريبتو حي قبل التداول!</span>`;
+        } else if (isAr) {
+          note.innerHTML = isBuy
+            ? `إشارة <strong>${ev.grade}</strong>: افتح <span class="buy-word">BUY صعود</span> على <strong>${pairObj.value}</strong> لمدة <strong>${state.expLblAr}</strong>`
+            : `إشارة <strong>${ev.grade}</strong>: افتح <span class="sell-word">SELL هبوط</span> على <strong>${pairObj.value}</strong> لمدة <strong>${state.expLblAr}</strong>`;
+        } else {
+          note.innerHTML = isBuy
+            ? `Grade <strong>${ev.grade}</strong>: Open <span class="buy-word">BUY</span> on <strong>${pairObj.value}</strong> for <strong>${state.expLblEn}</strong>`
+            : `Grade <strong>${ev.grade}</strong>: Open <span class="sell-word">SELL</span> on <strong>${pairObj.value}</strong> for <strong>${state.expLblEn}</strong>`;
+        }
+
+        if (isTop && !isSimulated) {
+          playTone(isBuy);
+          haptic('success');
+        }
+        startEntryCountdown();
+      }
 
       prog.style.width = '0%';
       setTimeout(() => {
         btn.classList.remove('busy');
-        btnTxt.textContent = state.lang === 'ar' ? 'تحديث الإشارة · Refresh signal' : 'Refresh signal';
+        btnTxt.textContent = state.lang === 'ar' ? 'تحليل الزوج الآن · Analyze Pair' : 'Analyze Pair Now';
         state.busy = false;
         if (state.autoOn) {
           state.autoRem = state.autoSec;
           updateAutoUI();
         }
-      }, 900);
+      }, 700);
     }
 
     // UI Controls & Preferences
@@ -1870,8 +2305,11 @@
       document.getElementById('lblLoss').textContent = isAr ? 'خسارة +' : 'LOSS +';
       document.getElementById('btnUndo').textContent = isAr ? 'تراجع' : 'Undo';
       document.getElementById('lblExpTime').textContent = isAr ? 'مدة الصفقة (Expiration)' : 'Expiration time';
-      document.getElementById('lblStrength').textContent = isAr ? 'قوة الإشارة (Signal strength)' : 'Signal strength';
-      document.getElementById('lblReadings').textContent = isAr ? 'القراءات الفنية · Readings' : 'Readings · real quotes';
+      document.getElementById('lblStrength').textContent = isAr ? 'درجة التوافق (Confluence)' : 'Confluence Score';
+      document.getElementById('lblReadings').textContent = isAr ? 'فحوصات القنّاص الثمانية (MTF Confluence)' : '8 Sniper MTF Checks';
+      document.getElementById('scannerBtnTxt').textContent = isAr ? 'مسح أزواج الكريبتو الحية وإيجاد أقوى فرصة الآن' : 'Scan Live Crypto for Best Setup Now';
+      document.getElementById('modeSniperBtn').textContent = isAr ? '🎯 قنّاص صارم (A+/A فقط)' : '🎯 Strict Sniper (A+/A)';
+      document.getElementById('modeFastBtn').textContent = isAr ? '⚡ سريع (كل الإشارات)' : '⚡ Fast (All Signals)';
       document.getElementById('lblCacheTitle').textContent = isAr ? 'مدة الكاش (التخزين المؤقت لـ Twelve Data)' : 'Twelve Data Cache Duration';
       document.getElementById('lblCacheSub').textContent = isAr ? 'اختر المدة بالثواني أو اكتب أي رقم (0 = بدون كاش وتحديث مباشر دائماً):' : 'Select seconds or type any value (0 = live fetch every time):';
       document.getElementById('lblCacheUnit').textContent = isAr ? 'ثانية' : 'sec';
@@ -1881,7 +2319,7 @@
       const isComp = document.body.classList.contains('compact');
       document.getElementById('compactBtn').textContent = isAr ? (isComp ? 'كامل' : 'مصغّر') : (isComp ? 'Full' : 'Mini');
       if (!state.busy) {
-        document.getElementById('refreshTxt').textContent = isAr ? 'تحديث الإشارة · Refresh signal' : 'Refresh signal';
+        document.getElementById('refreshTxt').textContent = isAr ? 'تحليل الزوج الآن · Analyze Pair' : 'Analyze Pair Now';
       }
       updateAutoUI();
       syncCacheUI();
@@ -1924,8 +2362,10 @@
     }
 
     function savePrefs() {
+      state.emaStrict = document.getElementById('emaFilterChk').checked;
       state.otcUseRef = document.getElementById('otcRefChk').checked;
       state.hapticOn = document.getElementById('hapticChk').checked;
+      store.set('astra5_ema_strict', state.emaStrict);
       store.set('astra3_otc_ref', state.otcUseRef);
       store.set('astra3_haptic', state.hapticOn);
       updatePairBadges();
@@ -1950,11 +2390,13 @@
     // Boot
     populatePairs();
     renderGridBlank();
+    setFilterMode(state.filterMode);
     applyLang();
     updateScoreUI();
     updateClock();
     setInterval(updateClock, 10000);
     document.getElementById('tdKey').value = state.apiKey;
+    document.getElementById('emaFilterChk').checked = state.emaStrict;
     document.getElementById('soundChk').checked = state.sound;
     document.getElementById('soundBtn').textContent = state.sound ? '🔔' : '🔕';
     document.getElementById('otcRefChk').checked = state.otcUseRef;
